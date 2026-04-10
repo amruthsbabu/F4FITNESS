@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Interface</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Link to your custom CSS file -->
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>Chat with Trainer</h2>
+        </div>
+        <div class="chat-box" id="chat-box">
+            <!-- Chat messages will be looped here -->
+            {% for message in messages %}
+                {% if message.sender == request.user %}
+                    <!-- Sender's message (right side) -->
+                    <div class="message sender">
+                        <p class="message-text">{{ message.message }}</p>
+                        <span class="message-time">{{ message.timestamp|time }}</span>
+                    </div>
+                {% else %}
+                    <!-- Receiver's message (left side) -->
+                    <div class="message receiver">
+                        <p class="message-text">{{ message.message }}</p>
+                        <span class="message-time">{{ message.timestamp|time }}</span>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="chat-input">
+            <form method="post" action="{% url 'send_message_trainer' %}?user_id={{ user_id }}">
+                {% csrf_token %}
+                <input type="text" name="message" placeholder="Type a message..." class="message-input">
+                <button type="submit" class="send-button">Send</button>
+            </form>
+        </div>
+    </div>
+</body>
+<style>
+
+    /* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Chat Container */
+.chat-container {
+    width: 100%;
+    max-width: 500px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 70vh;
+
+}
+
+/* Chat Header */
+.chat-header {
+    background-color: #007bff;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Chat Box */
+.chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Message Styles */
+.message {
+    max-width: 70%;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.message.sender {
+    background-color: #007bff;
+    color: #fff;
+    margin-left: auto;
+    text-align: right;
+}
+
+.message.receiver {
+    background-color: #e9ecef;
+    color: #333;
+    margin-right: auto;
+    text-align: left;
+}
+
+.message-text {
+    margin: 0;
+    font-size: 14px;
+}
+
+.message-time {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Chat Input */
+.chat-input {
+    display: flex;
+    padding: 10px;
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    width: 100%;
+}
+
+.message-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    font-size: 14px;
+}
+
+.send-button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    margin-left: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.send-button:hover {
+    background-color: #0056b3;
+}
+</style>
+
+<script>
+    setInterval(function() {
+        location.reload();
+    }, 3000); // Refresh every 3 seconds
+</script>
+
+
+</html>

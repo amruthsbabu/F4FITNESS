@@ -1,0 +1,198 @@
+{% extends 'userbase.html' %}
+
+{% block title %}Dashboard Home{% endblock %}
+
+{% block content %}
+
+{% block css %}
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 20px 0;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        position: relative;
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .profile-info {
+        display: flex;
+        align-items: center;
+    }
+    
+    .profile-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 20px;
+        border: 3px solid #3498db;
+        transition: transform 0.3s ease;
+    }
+
+    .profile-img:hover {
+        transform: scale(1.05);
+    }
+
+    .basic-info {
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .basic-info p {
+        margin: 5px 0;
+    }
+
+    .button-container {
+        margin-left: auto;
+    }
+
+    .progress-bar {
+        background: #ddd;
+        border-radius: 5px;
+        overflow: hidden;
+        height: 20px;
+        width: 100%;
+        margin: 15px 0;
+    }
+    
+    .progress-bar > div {
+        background-color: #4caf50;
+        height: 100%;
+        color: #fff;
+        text-align: center;
+        line-height: 20px;
+        font-weight: bold;
+    }
+
+    .payment-btn, .attendance-btn {
+        display: inline-block;
+        padding: 12px 25px;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        cursor: pointer;
+    }
+
+    .attendance-btn {
+        background-color: #28a745;
+    }
+    
+    .attendance-btn:hover {
+        background-color: #218838;
+        transform: translateY(-2px);
+    }
+    
+    .attendance-btn:active {
+        transform: translateY(0);
+    }
+    
+    .payment-btn {
+        background-color: #007bff;
+    }
+
+    .payment-btn:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+    }
+
+    .payment-btn:active {
+        background-color: #004085;
+    }
+
+    .stylish-button {
+        transition: all 0.3s ease-in-out;
+    }
+
+    .stylish-button:hover {
+        transform: scale(1.05);
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+        .header-container {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .button-container {
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .attendance-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% if user_data.paid and not user_data.payment_expired %}
+    <div class="card">
+        <div class="header-container">
+            <div class="profile-info">
+                {% if user_data.image %}
+                    <img src="{{ user_data.image.url }}" alt="" class="profile-img">
+                {% else %}
+                    <!-- Fallback image if none exists -->
+                    <img src="https://via.placeholder.com/80" alt="Profile Image" class="profile-img">
+                {% endif %}
+                <div>
+                    <h3>Welcome back, {{ user.username }}</h3>
+                    <div class="basic-info">
+                        <p><strong>Phone:</strong> {{ user_data.phone_number }}</p>
+                        <p><strong>Plan:</strong> {{ user_data.plan }}</p>
+                        <p><strong>Plan Type:</strong> {{ user_data.plan.Type }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="button-container">
+                <a href="{% url 'mark_attendence' %}" class="attendance-btn stylish-button">{% if not att_status %}Mark Attendance{% else %}Marked{% endif %}</a>
+            </div>
+        </div>
+        <p>Today is a great day to stay fit and healthy. Check your workout progress below.</p>
+    </div>
+
+    <!-- Progress Card (Optional) -->
+    {% comment %} <div class="card">
+        <h3>Workout Progress</h3>
+        <div class="progress-bar">
+            <div style="width: 70%;">70% Complete</div>
+        </div>
+        <p>You're doing great! Keep pushing toward your fitness goals.</p>
+    </div> {% endcomment %}
+
+{% else %}
+    <div class="card">
+        <h3>Price: {{ user_data.plan.price }}</h3>
+        <p>No upcoming classes at the moment. Stay tuned!</p>
+        <p>Complete your payment to unlock exclusive classes and schedules.</p>
+        <a href="{% url 'payment_page' %}" class="payment-btn stylish-button">Make a Payment</a>
+    </div>
+{% endif %}
+
+{% endblock %}
