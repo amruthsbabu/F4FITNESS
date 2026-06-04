@@ -15,7 +15,8 @@ import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-STATIC_DIR=os.path.join(BASE_DIR,'static')
+STATIC_DIR = BASE_DIR / 'frontend' / 'static'
+TEMPLATE_DIR = BASE_DIR / 'frontend' / 'templates'
 
 
 # Quick-start development settings - unsuitable for production
@@ -52,14 +53,14 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'f4fitness.urls'
+ROOT_URLCONF = 'backend.urls'
 
 # settings.py
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],  # Add global template directory if necessary
+        'DIRS': [str(TEMPLATE_DIR)],  # Frontend templates live under frontend/templates
         'APP_DIRS': True,  # This should be True to look for templates inside app directories
         'OPTIONS': {
             'context_processors': [
@@ -73,7 +74,7 @@ TEMPLATES = [
 ]
 
 
-WSGI_APPLICATION = 'f4fitness.wsgi.application'
+WSGI_APPLICATION = 'backend.wsgi.application'
 
 
 # Database
@@ -122,8 +123,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 STATIC_URL = 'static/'
-STATICFILES_DIRS=[
-    STATIC_DIR,
+STATICFILES_DIRS = [
+    str(STATIC_DIR),
 ]
 
 # Default primary key field type
